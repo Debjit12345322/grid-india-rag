@@ -1,0 +1,30 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: psp
+          POSTGRES_PASSWORD: psp
+          POSTGRES_DB: psp_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U psp" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Debjit12345322/Grid-India-Pipeline
+          path: pipeline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ./pipeline -e ".[dev]"
+      - run: pytest
+        env:
+          TEST_DATABASE_URL: postgresql://psp:psp@localhost:5432/psp_test
+          EMBED_BACKEND: hash

@@ -1,0 +1,41 @@
+question,report_date,place,metric_code
+"how much electricity did tamil nadu consume on Independence Day 2019",2019-08-15,Tamil Nadu,energy_met_mu
+"Gujarat peak load on 3rd March 2018?",2018-03-03,Gujarat,max_demand_met_mw
+"bihar's power consumption on 17 Aug 2017, in MU",2017-08-17,Bihar,energy_met_mu
+"was there any load shedding in J&K on 26/11/2018? how many MU",2018-11-26,J&K,energy_shortage_mu
+"UP peak demand met 14 June 2018",2018-06-14,UP,max_demand_met_mw
+"orissa electricity demand in million units on 22nd March 2019",2019-03-22,Odisha,energy_met_mu
+"What was Rajasthan's scheduled drawal in MU on 08-11-2019?",2019-11-08,Rajasthan,drawal_schedule_mu
+"maximum load served in Kerala, 2nd Nov 2022",2022-11-02,Kerala,max_demand_met_mw
+"Pondicherry's MW shortfall at its peak on the 3rd of March 2018",2018-03-03,Pondicherry,shortage_at_max_demand_mw
+"Maharashtra energy consumption on 4 Dec 2023",2023-12-04,Maharashtra,energy_met_mu
+"What was Karnataka's peak demand on Jan 15th 2024?",2024-01-15,Karnataka,max_demand_met_mw
+"punjab power use on 2024/07/10",2024-07-10,Punjab,energy_met_mu
+"delhi over-drawal or under-drawal on 18 September 2024, MU",2024-09-18,Delhi,od_ud_mu
+"Peak demand met by MP on 2025-01-20",2025-01-20,MP,max_demand_met_mw
+"West Bengal's electricity consumption, 5 March 2025",2025-03-05,West Bengal,energy_met_mu
+"chattisgarh peak load 12.06.2025",2025-06-12,Chhattisgarh,max_demand_met_mw
+"Assam load shedding (MU) on 1 Oct 2026",2026-10-01,Assam,energy_shortage_mu
+"TN max demand on Thursday, 5 November 2026",2026-11-05,Tamil Nadu,max_demand_met_mw
+"How much power did the eastern grid supply on 17th August 2017?",2017-08-17,Eastern Region,energy_met_mu
+"Northern region evening peak demand met on 26 Nov 2018",2018-11-26,Northern Region,demand_met_evening_peak_mw
+"solar generation in the southern region on 10 March 2024",2024-03-10,Southern Region,solar_gen_mu
+"wind energy in WR, 3rd July 2025",2025-07-03,Western Region,wind_gen_mu
+"north east region peak load on 14/06/2018",2018-06-14,North-Eastern Region,max_demand_met_mw
+"At what time of day did the western region hit peak demand on 4 Dec 2023?",2023-12-04,Western Region,time_of_max_demand_min
+"when did the southern grid peak on 15 August 2021",2021-08-15,Southern Region,time_of_max_demand_min
+"India's peak demand met on 30 May 2026",2026-05-30,All India,max_demand_met_mw
+"total electricity consumption across the country on 2nd Feb 2024",2024-02-02,All India,energy_met_mu
+"how much power came from coal in India on 15/08/2019",2019-08-15,All India,gen_coal_mu
+"all-India hydro generation on 26 Nov 2018",2018-11-26,All India,hydro_gen_mu
+"What was the frequency variation index on 12 October 2026?",2026-10-12,All India,freq_fvi
+"How much energy did Kerala use on 15 April 2017?",2017-04-15,,abstain
+"peak demand in Gujarat on 1st June 2017",2017-06-01,,abstain
+"UP electricity consumption on 3 January 2018",2018-01-03,,abstain
+"What was Maharashtra's peak demand on 10 January 2016?",2016-01-10,,abstain
+"how much power did Bihar consume on 15 March 2027",2027-03-15,,abstain
+"electricity consumption of Mumbai on 4 Dec 2023",2023-12-04,,abstain
+"peak demand met in the Andaman and Nicobar Islands on 2 Feb 2024",2024-02-02,,abstain
+"what did a unit of electricity cost on the power exchange on 10 March 2024",2024-03-10,,abstain
+"how hot was it in Delhi on 18 September 2024",2024-09-18,,abstain
+"installed solar capacity in Rajasthan on 1 Oct 2026",2026-10-01,,abstain

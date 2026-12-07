@@ -1,0 +1,6 @@
+question,report_date,geo_code,metric_code
+"Bihar's peak load on the 26th of May this year (2026) - what did the grid actually serve?",2026-05-26,BR,max_demand_met_mw
+"How many MUs did Tamil Nadu draw in total on 26/5/2026?",2026-05-26,TN,energy_met_mu
+"When did the northern grid peak on Tuesday 26 May 2026?",2026-05-26,NR,time_of_max_demand_min
+"Was there any load shedding in Punjab on 26 May 2026, in MU?",2026-05-26,PB,energy_shortage_mu
+"What did a unit of power cost on the exchange on 26 May 2026?",2026-05-26,,abstain

@@ -1,0 +1,53 @@
+# grid-india-rag configuration. Relative paths are relative to this file.
+# Environment variables override: DATABASE_URL, GRIDRAG_PIPELINE_ROOT, EMBED_BACKEND, EMBED_MODEL,
+# EMBED_DEVICE, RERANK_MODEL, LLM_BASE_URL, LLM_MODEL, LLM_API_KEY.
+
+[database]
+url = "postgresql://psp:psp@localhost:5432/psp"   # the pipeline's warehouse; RAG tables live in schema `rag`
+
+[pipeline]
+# Used to find report files when psp.raw_file.local_path is relative (it is, if you ran `gridindia`
+# from the pipeline repo with the default config).
+root = "../grid-india-pipeline"
+
+[paths]
+cache_dir = "cache"        # extracted text per report (extract once, chunk many times)
+index_dir = "indexes"      # BM25 matrices
+data_dir = "data"          # eval sets
+runs_dir = "runs"          # per-question outputs of every evaluation run
+results_dir = "results"    # summary tables you commit
+
+[chunking]
+fixed_words = 200          # naive baseline: window size in words
+fixed_overlap = 40
+max_table_rows = 30        # longer tables are split, repeating the header
+ts_block_slots = 4         # 15-minute series: 4 slots = 1 hour per chunk (stays under 512 tokens)
+
+[embedding]
+backend = "sentence-transformers"   # or "hash" (no model download; used by the tests)
+model = "BAAI/bge-small-en-v1.5"    # 384-d, ~130 MB; fine on an 8 GB Mac
+query_prefix = "Represent this sentence for searching relevant passages: "
+batch_size = 64
+device = "auto"                     # auto -> mps on Apple silicon, else cpu
+
+[retrieval]
+k = 10                     # chunks returned
+candidates = 50            # per retriever, before fusion / reranking
+rrf_k = 60                 # reciprocal-rank-fusion constant
+hnsw_ef_search = 100
+
+[reranker]
+model = "cross-encoder/ms-marco-MiniLM-L-6-v2"   # small; try BAAI/bge-reranker-base on 16 GB+
+candidates = 30
+
+[llm]
+# Any OpenAI-compatible endpoint. Ollama: http://localhost:11434/v1 (no key needed).
+base_url = "http://localhost:11434/v1"
+model = "qwen2.5:7b"       # 8 GB Mac: qwen2.5:3b, or a hosted model
+temperature = 0.0
+context_chunks = 5
+timeout_seconds = 120
+
+[eval]
+seed = 7
+dev_percent = 30           # share of *dates* whose questions go to the dev split
